@@ -1,4 +1,4 @@
-import { buildAsciiField, renderAsciiField } from "./ascii-renderer.js?v=29";
+import { buildAsciiField, renderAsciiField } from "./ascii-renderer.js?v=31";
 
 const LEFT_TIP = { x: 0.94, y: 0.46 };
 const RIGHT_TIP = { x: 0.20, y: 0.345 };

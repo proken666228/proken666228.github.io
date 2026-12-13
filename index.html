@@ -6,11 +6,11 @@
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
     <title>NNOS - Loading</title>
-    <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/intro.css" />
-    <link rel="stylesheet" href="css/desktop.css" />
-    <link rel="preload" as="fetch" href="assets/maps/left-hand.json?v=29" crossorigin="anonymous" />
-    <link rel="preload" as="fetch" href="assets/maps/right-hand.json?v=29" crossorigin="anonymous" />
+    <link rel="stylesheet" href="css/main.css?v=34" />
+    <link rel="stylesheet" href="css/intro.css?v=34" />
+    <link rel="stylesheet" href="css/desktop.css?v=34" />
+    <link rel="preload" as="fetch" href="assets/maps/left-hand.json?v=31" crossorigin="anonymous" />
+    <link rel="preload" as="fetch" href="assets/maps/right-hand.json?v=31" crossorigin="anonymous" />
   </head>
   <body>
     <main class="app-shell" id="app" data-screen="intro">
@@ -18,11 +18,20 @@
         <canvas class="intro-canvas" id="intro-canvas" aria-hidden="true"></canvas>
       </section>
 
-      <section class="screen desktop-screen" id="desktop-screen" hidden></section>
+      <section class="screen desktop-screen" id="desktop-screen" hidden>
+        <footer class="taskbar" aria-label="Taskbar">
+          <button class="taskbar-start" id="taskbar-start" type="button" aria-label="NNOS">
+            <span class="taskbar-logo" aria-hidden="true"><span>N</span><span>N</span></span>
+          </button>
+          <div class="taskbar-right">
+            <time class="taskbar-clock" id="desktop-clock" aria-label="Current time">--:--</time>
+          </div>
+        </footer>
+      </section>
 
       <p class="sr-only" id="intro-announcement" aria-live="polite">Starting intro.</p>
     </main>
 
-    <script type="module" src="js/main.js?v=29"></script>
+    <script type="module" src="js/main.js?v=31"></script>
   </body>
 </html>

@@ -1,7 +1,8 @@
-import { playIntro } from "./intro/intro.js?v=29";
-import { createNavigation } from "./navigation.js?v=29";
+import { playIntro } from "./intro/intro.js?v=31";
+import { createNavigation } from "./navigation.js?v=31";
+import { createTaskbar } from "./taskbar.js?v=31";
 
-const INTRO_SESSION_KEY = "personal-os:intro-complete:v29";
+const INTRO_SESSION_KEY = "personal-os:intro-complete:v31";
 
 const app = document.querySelector("#app");
 const introScreen = document.querySelector("#intro-screen");
@@ -10,6 +11,7 @@ const introCanvas = document.querySelector("#intro-canvas");
 const announcement = document.querySelector("#intro-announcement");
 
 const navigation = createNavigation({ app, introScreen, desktopScreen });
+const taskbar = createTaskbar(desktopScreen);
 
 function hasSeenIntroThisSession() {
   try {
@@ -28,6 +30,7 @@ function markIntroSeenThisSession() {
 
 function openDesktop({ animate = true } = {}) {
   document.title = "NNOS";
+  taskbar.mount();
   navigation.showDesktop({ animate });
 }
 

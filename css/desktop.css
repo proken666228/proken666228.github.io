@@ -2,3 +2,89 @@
   z-index: 1;
   background: linear-gradient(180deg, #2e2e2e 0%, #1b1b1b 40%, #0d0d0d 75%, #040404 100%);
 }
+
+.taskbar {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  min-height: clamp(44px, 6vh, 58px);
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 2vw, 20px);
+  padding: 6px clamp(10px, 2.5vw, 28px) calc(6px + env(safe-area-inset-bottom));
+  border-top: 2px solid rgba(255, 255, 255, 0.18);
+  background: rgba(8, 8, 8, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: "Courier New", "Liberation Mono", monospace;
+}
+
+.taskbar-start,
+.taskbar-right {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.taskbar-right {
+  gap: clamp(10px, 2vw, 22px);
+}
+
+.taskbar-start {
+  --start-size: clamp(32px, 4.6vh, 40px);
+  display: grid;
+  width: var(--start-size);
+  height: var(--start-size);
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.taskbar-start:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.taskbar-start:active {
+  transform: translateY(1px);
+}
+
+.taskbar-start:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+
+.taskbar-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: #f2f2f2;
+  font-family: "Impact", "Haettenschweiler", "Arial Narrow", sans-serif;
+  font-size: calc(var(--start-size) * 0.46);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.taskbar-logo span:nth-child(2) {
+  color: #a78bfa;
+}
+
+.taskbar-clock {
+  min-width: 5ch;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: "Segoe UI", "Arial", "Helvetica Neue", sans-serif;
+  font-size: clamp(16px, 1.9vw, 23px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-align: right;
+  white-space: nowrap;
+}
