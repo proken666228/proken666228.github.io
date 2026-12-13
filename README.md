@@ -1,29 +1,41 @@
-<h1 align="center">NNOS</h1>
+<div align="center">
 
-<p align="center">
-  <strong>Noname's personal profile, designed like an operating system.</strong>
+<h1>NNOS</h1>
+
+<p><strong>Noname's personal profile, designed like an operating system.</strong></p>
+
+<hr>
+
+<h2>About</h2>
+
+<p>
+<strong>Name:</strong> Noname<br>
+<strong>Birthday:</strong> August 29, 2009<br>
+<strong>Focus:</strong> Software and game development
 </p>
 
----
+<p>
+I am primarily a <strong>C# developer</strong>, and I also work with
+<strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>, and
+<strong>Python</strong>. I develop games in <strong>Unity</strong>.
+</p>
 
-## About
+<p>NNOS is my personal profile, presented in the style of an operating system.</p>
 
-- **Name:** Noname
-- **Birthday:** August 29, 2009
-- **Focus:** Software and game development
+<h2>Skills</h2>
 
-I am primarily a **C# developer**, and I also work with **HTML**, **CSS**, **JavaScript**, and **Python**. I develop games in **Unity**.
+<p>
+<strong>Main language:</strong> C#<br>
+<strong>Web:</strong> HTML, CSS, JavaScript<br>
+<strong>Also:</strong> Python<br>
+<strong>Game development:</strong> Unity
+</p>
 
-NNOS is my personal profile, presented in the style of an operating system.
+<h2>Links</h2>
 
-## Skills
+<p>
+<a href="https://discord.gg/cvKHWXrqjv">Discord server</a><br>
+<a href="https://www.youtube.com/@NNDeveloper">YouTube channel</a>
+</p>
 
-- **Main language:** C#
-- **Web:** HTML, CSS, JavaScript
-- **Also:** Python
-- **Game development:** Unity
-
-## Links
-
-- **Discord server:** `https://discord.gg/...`
-- **YouTube channel:** `https://youtube.com/@...`
+</div>
