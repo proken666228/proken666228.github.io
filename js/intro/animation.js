@@ -1,4 +1,4 @@
-import { buildAsciiField, renderAsciiField } from "./ascii-renderer.js?v=23";
+import { buildAsciiField, renderAsciiField } from "./ascii-renderer.js?v=29";
 
 const LEFT_TIP = { x: 0.94, y: 0.46 };
 const RIGHT_TIP = { x: 0.20, y: 0.345 };
@@ -48,6 +48,7 @@ export class IntroAnimation {
       textAppear: 500,
       textHold: 1000,
       textDissolve: 500,
+      loading: 2000,
     };
     this.startedAt = null;
     this.lastRenderedAt = null;
@@ -169,6 +170,41 @@ export class IntroAnimation {
     });
   }
 
+  drawLoading(frame) {
+    const { width, height } = this.viewport;
+    const fontSize = clamp(Math.round(width * 0.012), 10, 20);
+    const radius = fontSize * 1.8;
+    const segments = 12;
+    const head = Math.floor(frame / 2.5) % segments;
+    const cx = width / 2;
+    const cy = height / 2;
+    const context = this.context;
+
+    context.save();
+    context.font = `${fontSize}px "Courier New", "Liberation Mono", monospace`;
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+
+    for (let index = 0; index < segments; index += 1) {
+      const angle = -Math.PI / 2 + (index / segments) * Math.PI * 2;
+      const x = cx + Math.cos(angle) * radius;
+      const y = cy + Math.sin(angle) * radius;
+      const distance = (head - index + segments) % segments;
+      const character = distance === 0 ? "@" : distance === 1 ? "#" : distance === 2 ? "+" : ".";
+      context.fillStyle =
+        distance === 0
+          ? "rgb(190, 190, 190)"
+          : distance === 1
+            ? "rgb(150, 150, 150)"
+            : distance === 2
+              ? "rgb(110, 110, 110)"
+              : "rgb(65, 65, 65)";
+      context.fillText(character, x, y);
+    }
+
+    context.restore();
+  }
+
   tick(timestamp) {
     if (this.finished) return;
 
@@ -180,11 +216,12 @@ export class IntroAnimation {
     if (this.startedAt === null) this.startedAt = timestamp;
 
     const elapsed = timestamp - this.startedAt;
-    const { travel, dissolve, textAppear, textHold, textDissolve } = this.timings;
+    const { travel, dissolve, textAppear, textHold, textDissolve, loading } = this.timings;
     const handsGoneAt = travel + dissolve;
     const textAppearEnd = handsGoneAt + textAppear;
     const textHoldEnd = textAppearEnd + textHold;
-    const totalDuration = textHoldEnd + textDissolve;
+    const textGoneAt = textHoldEnd + textDissolve;
+    const totalDuration = textGoneAt + loading;
     const frame = Math.floor(elapsed / FRAME_INTERVAL);
     const { left, right } = this.layout;
 
@@ -206,9 +243,11 @@ export class IntroAnimation {
       this.drawNnos(frame, progress, Math.sin(Math.PI * progress) * NNOS_NOISE_STRENGTH);
     } else if (elapsed < textHoldEnd) {
       this.drawNnos(frame, 1, 0);
-    } else if (elapsed < totalDuration) {
+    } else if (elapsed < textGoneAt) {
       const progress = clamp((elapsed - textHoldEnd) / textDissolve, 0, 1);
       this.drawNnos(frame, 1 - progress, Math.sin(Math.PI * progress) * NNOS_NOISE_STRENGTH);
+    } else if (elapsed < totalDuration) {
+      this.drawLoading(frame);
     } else {
       this.finish();
       return;

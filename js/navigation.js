@@ -1,25 +1,40 @@
+const INTRO_FADE_MS = 700;
+
 export function createNavigation({ app, introScreen, desktopScreen }) {
+  let hideTimer = null;
+
+  function clearHideTimer() {
+    if (hideTimer === null) return;
+    window.clearTimeout(hideTimer);
+    hideTimer = null;
+  }
+
   function showIntro() {
+    clearHideTimer();
     app.dataset.screen = "intro";
-    desktopScreen.classList.remove("is-visible");
     desktopScreen.hidden = true;
     introScreen.hidden = false;
+    introScreen.classList.remove("is-hidden");
   }
 
   function showDesktop({ animate = true } = {}) {
+    clearHideTimer();
     app.dataset.screen = "desktop";
     desktopScreen.hidden = false;
-    introScreen.hidden = true;
+    introScreen.hidden = false;
 
     if (!animate) {
-      desktopScreen.classList.add("is-visible");
+      introScreen.classList.remove("is-hidden");
+      introScreen.hidden = true;
       return;
     }
 
-    desktopScreen.classList.remove("is-visible");
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => desktopScreen.classList.add("is-visible"));
-    });
+    introScreen.classList.add("is-hidden");
+    hideTimer = window.setTimeout(() => {
+      hideTimer = null;
+      introScreen.hidden = true;
+      introScreen.classList.remove("is-hidden");
+    }, INTRO_FADE_MS);
   }
 
   return { showIntro, showDesktop };

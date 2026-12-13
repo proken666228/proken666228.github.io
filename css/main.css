@@ -1,13 +1,5 @@
 :root {
   color-scheme: dark;
-  --paper: #f3f3f1;
-  --muted: rgba(243, 243, 241, 0.48);
-  --accent: #9ab9ff;
-  font-family: "Arial", "Helvetica Neue", sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
@@ -21,16 +13,6 @@ body {
   margin: 0;
   overflow: hidden;
   background: #000;
-}
-
-body {
-  color: var(--paper);
-}
-
-button,
-a {
-  color: inherit;
-  font: inherit;
 }
 
 .app-shell {
@@ -67,9 +49,4 @@ a {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-::selection {
-  color: #000;
-  background: #c7d7ff;
 }

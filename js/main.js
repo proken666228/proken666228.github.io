@@ -1,11 +1,15 @@
-import { playIntro } from "./intro/intro.js?v=23";
+import { playIntro } from "./intro/intro.js?v=29";
+import { createNavigation } from "./navigation.js?v=29";
 
-const INTRO_SESSION_KEY = "personal-os:intro-complete:v23";
-const DESKTOP_ENABLED = false;
+const INTRO_SESSION_KEY = "personal-os:intro-complete:v29";
 
-const introCanvas = document.querySelector("#intro-canvas");
+const app = document.querySelector("#app");
+const introScreen = document.querySelector("#intro-screen");
 const desktopScreen = document.querySelector("#desktop-screen");
+const introCanvas = document.querySelector("#intro-canvas");
 const announcement = document.querySelector("#intro-announcement");
+
+const navigation = createNavigation({ app, introScreen, desktopScreen });
 
 function hasSeenIntroThisSession() {
   try {
@@ -22,27 +26,35 @@ function markIntroSeenThisSession() {
   }
 }
 
+function openDesktop({ animate = true } = {}) {
+  document.title = "NNOS";
+  navigation.showDesktop({ animate });
+}
+
 function finishIntro() {
   markIntroSeenThisSession();
-  if (announcement) announcement.textContent = "Intro complete. The screen remains black.";
+  openDesktop();
+  if (announcement) announcement.textContent = "Welcome to NNOS.";
 }
 
 async function boot() {
   const forceIntro = new URLSearchParams(window.location.search).get("intro") === "1";
-  const shouldPlayIntro = forceIntro || !DESKTOP_ENABLED || !hasSeenIntroThisSession();
-
-  if (desktopScreen) desktopScreen.hidden = true;
+  const shouldPlayIntro = forceIntro || !hasSeenIntroThisSession();
 
   if (!shouldPlayIntro) {
-    if (announcement) announcement.textContent = "The intro has already been shown in this session.";
+    openDesktop({ animate: false });
+    if (announcement) announcement.textContent = "NNOS is ready.";
     return;
   }
+
+  navigation.showIntro();
 
   try {
     await playIntro({ canvas: introCanvas, onComplete: finishIntro });
   } catch (error) {
     console.error("Intro could not be rendered.", error);
-    if (announcement) announcement.textContent = "The intro could not start. Reload the page.";
+    if (announcement) announcement.textContent = "The intro could not start.";
+    openDesktop();
   }
 }
 

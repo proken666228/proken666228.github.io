@@ -1,8 +1,8 @@
-import { buildAsciiField, buildTextMap, loadLuminanceMap } from "./ascii-renderer.js?v=23";
-import { IntroAnimation } from "./animation.js?v=23";
+import { buildAsciiField, buildTextMap, loadLuminanceMap } from "./ascii-renderer.js?v=29";
+import { IntroAnimation } from "./animation.js?v=29";
 
-const LEFT_MAP_URL = new URL("../../assets/maps/left-hand.json?v=23", import.meta.url).href;
-const RIGHT_MAP_URL = new URL("../../assets/maps/right-hand.json?v=23", import.meta.url).href;
+const LEFT_MAP_URL = new URL("../../assets/maps/left-hand.json?v=29", import.meta.url).href;
+const RIGHT_MAP_URL = new URL("../../assets/maps/right-hand.json?v=29", import.meta.url).href;
 
 export async function playIntro({ canvas, onComplete }) {
   const [leftMap, rightMap] = await Promise.all([
