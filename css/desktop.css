@@ -1,6 +1,62 @@
 .desktop-screen {
+  --taskbar-height: 62px;
+  --desktop-edge: clamp(10px, 2.5vw, 28px);
   z-index: 1;
   background: linear-gradient(180deg, #2e2e2e 0%, #1b1b1b 40%, #0d0d0d 75%, #040404 100%);
+}
+
+.desktop-icon {
+  position: absolute;
+  z-index: 1;
+  top: var(--desktop-edge);
+  right: var(--desktop-edge);
+  display: flex;
+  width: 86px;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #f2f2f2;
+  cursor: pointer;
+  font-family: "Segoe UI", "Arial", "Helvetica Neue", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.desktop-icon:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.desktop-icon.is-selected {
+  border-color: rgba(167, 139, 250, 0.7);
+  background: rgba(167, 139, 250, 0.28);
+}
+
+.desktop-icon:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+
+.desktop-icon-art {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+}
+
+.desktop-icon-label {
+  max-width: 100%;
+  color: #f2f2f2;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  word-break: break-word;
 }
 
 .taskbar {
@@ -14,7 +70,7 @@
   align-items: center;
   justify-content: space-between;
   gap: clamp(8px, 2vw, 20px);
-  padding: 6px clamp(10px, 2.5vw, 28px) calc(6px + env(safe-area-inset-bottom));
+  padding: 6px var(--desktop-edge) calc(6px + env(safe-area-inset-bottom));
   border-top: 2px solid rgba(255, 255, 255, 0.18);
   background: rgba(8, 8, 8, 0.72);
   backdrop-filter: blur(14px);
@@ -41,8 +97,8 @@
   flex: 0 0 auto;
   place-items: center;
   padding: 0;
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  border-radius: 3px;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   cursor: pointer;
 }
@@ -61,19 +117,15 @@
 }
 
 .taskbar-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 1px;
-  color: #f2f2f2;
-  font-family: "Impact", "Haettenschweiler", "Arial Narrow", sans-serif;
-  font-size: calc(var(--start-size) * 0.46);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0;
-}
-
-.taskbar-logo span:nth-child(2) {
-  color: #a78bfa;
+  display: block;
+  width: calc(var(--start-size) * 0.88);
+  height: calc(var(--start-size) * 0.88);
+  margin: 0;
+  align-self: center;
+  justify-self: center;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
 }
 
 .taskbar-clock {
@@ -88,3 +140,108 @@
   text-align: right;
   white-space: nowrap;
 }
+
+.taskbar-clock-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 5px;
+  text-align: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.taskbar-clock-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.taskbar-clock-button:hover .taskbar-clock {
+  color: #fff;
+}
+
+.taskbar-clock-button:active {
+  transform: translateY(1px);
+}
+
+.taskbar-clock-button:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+
+.taskbar-clock-button[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.taskbar-clock-button[aria-expanded="true"] .taskbar-clock {
+  color: #fff;
+}
+
+.clock-panel {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: var(--taskbar-height);
+  display: grid;
+  width: min(236px, calc(100vw - 16px));
+  gap: 2px;
+  padding: 14px 16px 16px;
+  border: 0;
+  border-radius: 0;
+  background: #18181b;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
+  color: #f2f2f2;
+  font-family: "Segoe UI", "Arial", "Helvetica Neue", sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(calc(100% + 12px), 0, 0);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease-out,
+    visibility 0s linear 260ms;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.clock-panel[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease-out,
+    visibility 0s linear 0s;
+  visibility: visible;
+}
+
+.clock-panel-time {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  font-size: 40px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.clock-panel-seconds {
+  color: rgba(167, 139, 250, 0.9);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.clock-panel-date {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clock-panel {
+    transition-duration: 1ms;
+  }
+}
+

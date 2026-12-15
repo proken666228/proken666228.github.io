@@ -6,32 +6,79 @@
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
     <title>NNOS - Loading</title>
-    <link rel="stylesheet" href="css/main.css?v=34" />
-    <link rel="stylesheet" href="css/intro.css?v=34" />
-    <link rel="stylesheet" href="css/desktop.css?v=34" />
-    <link rel="preload" as="fetch" href="assets/maps/left-hand.json?v=31" crossorigin="anonymous" />
-    <link rel="preload" as="fetch" href="assets/maps/right-hand.json?v=31" crossorigin="anonymous" />
+    <link rel="icon" type="image/png" href="Assets/OS_Icon.png" />
+    <link rel="apple-touch-icon" href="Assets/OS_Icon.png" />
+    <link rel="stylesheet" href="css/main.css?v=36" />
+    <link rel="stylesheet" href="css/intro.css?v=36" />
+    <link rel="stylesheet" href="css/desktop.css?v=41" />
   </head>
   <body>
     <main class="app-shell" id="app" data-screen="intro">
-      <section class="screen intro-screen" id="intro-screen" aria-label="Intro — personal computer boot">
+      <section class="screen intro-screen" id="intro-screen" aria-label="Intro">
         <canvas class="intro-canvas" id="intro-canvas" aria-hidden="true"></canvas>
       </section>
 
       <section class="screen desktop-screen" id="desktop-screen" hidden>
+        <button
+          class="desktop-icon"
+          id="bio-file"
+          type="button"
+          aria-pressed="false"
+          aria-label="BIO.nn"
+        >
+          <img
+            class="desktop-icon-art"
+            src="Assets/NN_Logo.png"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+          />
+          <span class="desktop-icon-label">BIO.nn</span>
+        </button>
+
         <footer class="taskbar" aria-label="Taskbar">
           <button class="taskbar-start" id="taskbar-start" type="button" aria-label="NNOS">
-            <span class="taskbar-logo" aria-hidden="true"><span>N</span><span>N</span></span>
+            <img class="taskbar-logo" src="Assets/OS_Icon.png" alt="" aria-hidden="true" draggable="false" />
           </button>
           <div class="taskbar-right">
-            <time class="taskbar-clock" id="desktop-clock" aria-label="Current time">--:--</time>
+            <button
+              class="taskbar-clock-button"
+              id="clock-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="clock-panel"
+              aria-label="Date and time"
+            >
+              <time class="taskbar-clock" id="desktop-clock">--:--</time>
+            </button>
           </div>
         </footer>
+
+        <aside
+          class="clock-panel"
+          id="clock-panel"
+          data-open="false"
+          aria-label="Current date and time"
+          aria-hidden="true"
+        >
+          <p class="clock-panel-time">
+            <time id="clock-panel-time">--:--</time>
+            <span class="clock-panel-seconds" id="clock-panel-seconds">00</span>
+          </p>
+          <p class="clock-panel-date" id="clock-panel-date">—</p>
+        </aside>
       </section>
 
       <p class="sr-only" id="intro-announcement" aria-live="polite">Starting intro.</p>
     </main>
 
-    <script type="module" src="js/main.js?v=31"></script>
+    <script src="js/intro/maps.js?v=36"></script>
+    <script src="js/intro/ascii-renderer.js?v=36"></script>
+    <script src="js/intro/animation.js?v=36"></script>
+    <script src="js/intro/intro.js?v=36"></script>
+    <script src="js/navigation.js?v=36"></script>
+    <script src="js/taskbar.js?v=36"></script>
+    <script src="js/desktop.js?v=37"></script>
+    <script src="js/main.js?v=37"></script>
   </body>
 </html>
