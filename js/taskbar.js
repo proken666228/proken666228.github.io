@@ -18,10 +18,10 @@
     let isOpen = false;
 
     function formatTime(now) {
-      return new Intl.DateTimeFormat(undefined, {
+      return new Intl.DateTimeFormat("en-US", {
         hour: "2-digit",
         minute: "2-digit",
-        hour12: false,
+        hourCycle: "h23",
       }).format(now);
     }
 
@@ -30,7 +30,7 @@
     }
 
     function formatDate(now) {
-      return new Intl.DateTimeFormat(undefined, {
+      return new Intl.DateTimeFormat("en-US", {
         weekday: "long",
         day: "numeric",
         month: "long",

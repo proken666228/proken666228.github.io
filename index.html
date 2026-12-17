@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="Assets/OS_Icon.png" />
     <link rel="stylesheet" href="css/main.css?v=36" />
     <link rel="stylesheet" href="css/intro.css?v=36" />
-    <link rel="stylesheet" href="css/desktop.css?v=41" />
+    <link rel="stylesheet" href="css/desktop.css?v=60" />
   </head>
   <body>
     <main class="app-shell" id="app" data-screen="intro">
@@ -36,11 +36,66 @@
           <span class="desktop-icon-label">BIO.nn</span>
         </button>
 
+        <section
+          class="bio-window"
+          id="bio-window"
+          role="dialog"
+          aria-labelledby="bio-window-title"
+          hidden
+        >
+          <header class="bio-window-bar" id="bio-window-bar">
+            <span class="bio-window-title" id="bio-window-title">BIO.nn</span>
+            <div class="bio-window-controls">
+              <button
+                class="bio-window-control"
+                id="bio-window-minimize"
+                type="button"
+                aria-label="Minimize"
+              >
+                <svg viewBox="0 0 10 10" aria-hidden="true">
+                  <path d="M1 5h8" />
+                </svg>
+              </button>
+              <button
+                class="bio-window-control bio-window-control-close"
+                id="bio-window-close"
+                type="button"
+                aria-label="Close"
+              >
+                <svg viewBox="0 0 10 10" aria-hidden="true">
+                  <path d="M1.5 1.5l7 7M8.5 1.5l-7 7" />
+                </svg>
+              </button>
+            </div>
+          </header>
+          <div class="bio-window-content"></div>
+        </section>
+
         <footer class="taskbar" aria-label="Taskbar">
           <button class="taskbar-start" id="taskbar-start" type="button" aria-label="NNOS">
             <img class="taskbar-logo" src="Assets/OS_Icon.png" alt="" aria-hidden="true" draggable="false" />
           </button>
+          <div class="taskbar-apps" id="taskbar-apps">
+            <button
+              class="taskbar-app"
+              id="bio-taskbar-button"
+              type="button"
+              aria-label="BIO.nn"
+              aria-pressed="false"
+              hidden
+            >
+              <img src="Assets/NN_Logo.png" alt="" aria-hidden="true" draggable="false" />
+            </button>
+          </div>
           <div class="taskbar-right">
+            <button
+              class="taskbar-music-button"
+              id="music-button"
+              type="button"
+              aria-label="Music"
+            >
+              <img src="Assets/Music.png" alt="" aria-hidden="true" draggable="false" />
+            </button>
             <button
               class="taskbar-clock-button"
               id="clock-button"
@@ -61,6 +116,9 @@
           aria-label="Current date and time"
           aria-hidden="true"
         >
+          <span class="clock-panel-art-wrap" aria-hidden="true">
+            <span class="clock-panel-art"></span>
+          </span>
           <p class="clock-panel-time">
             <time id="clock-panel-time">--:--</time>
             <span class="clock-panel-seconds" id="clock-panel-seconds">00</span>
@@ -77,8 +135,9 @@
     <script src="js/intro/animation.js?v=36"></script>
     <script src="js/intro/intro.js?v=36"></script>
     <script src="js/navigation.js?v=36"></script>
-    <script src="js/taskbar.js?v=36"></script>
-    <script src="js/desktop.js?v=37"></script>
-    <script src="js/main.js?v=37"></script>
+    <script src="js/taskbar.js?v=43"></script>
+    <script src="js/desktop.js?v=45"></script>
+    <script src="js/window.js?v=49"></script>
+    <script src="js/main.js?v=45"></script>
   </body>
 </html>

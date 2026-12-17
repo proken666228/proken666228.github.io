@@ -5,6 +5,7 @@
   const { createNavigation } = window.NNOS;
   const { createTaskbar } = window.NNOS;
   const { createDesktop } = window.NNOS;
+  const { createBioWindow } = window.NNOS;
 
   const INTRO_SESSION_KEY = "personal-os:intro-complete:v31";
 
@@ -16,7 +17,12 @@
 
   const navigation = createNavigation({ app, introScreen, desktopScreen });
   const taskbar = createTaskbar(desktopScreen);
-  const desktop = createDesktop(desktopScreen);
+  const bioWindow = createBioWindow(desktopScreen);
+  const desktop = createDesktop(desktopScreen, {
+    onOpen: (icon) => {
+      if (icon.id === "bio-file") bioWindow.open();
+    },
+  });
 
   function hasSeenIntroThisSession() {
     try {
@@ -37,6 +43,7 @@
     document.title = "NNOS";
     taskbar.mount();
     desktop.mount();
+    bioWindow.mount();
     navigation.showDesktop({ animate });
   }
 

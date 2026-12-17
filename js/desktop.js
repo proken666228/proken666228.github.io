@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  function createDesktop(screen) {
+  function createDesktop(screen, { onOpen } = {}) {
     const icons = Array.from(screen.querySelectorAll(".desktop-icon"));
     let mounted = false;
 
@@ -31,6 +31,15 @@
       clearSelection();
     }
 
+    function handleDoubleClick(event) {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const icon = target.closest(".desktop-icon");
+      if (!icon || !screen.contains(icon)) return;
+      onOpen?.(icon);
+    }
+
     function handleKeydown(event) {
       if (event.key === "Escape") clearSelection();
     }
@@ -39,6 +48,7 @@
       if (mounted) return;
       mounted = true;
       screen.addEventListener("click", handleClick);
+      screen.addEventListener("dblclick", handleDoubleClick);
       document.addEventListener("keydown", handleKeydown);
     }
 
