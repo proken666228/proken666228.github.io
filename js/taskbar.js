@@ -4,7 +4,7 @@
   const CLOCK_TICK_MS = 30_000;
   const PANEL_TICK_MS = 1_000;
 
-  function createTaskbar(screen) {
+  function createTaskbar(screen, { onOpen } = {}) {
     const clockButton = screen.querySelector("#clock-button");
     const clockLabel = screen.querySelector("#desktop-clock");
     const panel = screen.querySelector("#clock-panel");
@@ -57,12 +57,14 @@
 
     function measureTaskbar() {
       if (!taskbar) return;
-      screen.style.setProperty("--taskbar-height", taskbar.offsetHeight + "px");
+      const height = taskbar.offsetHeight;
+      if (height > 0) screen.style.setProperty("--taskbar-height", `${height}px`);
     }
 
     function open() {
       if (!panel || isOpen) return;
       isOpen = true;
+      onOpen?.();
       measureTaskbar();
       updatePanel();
       panel.dataset.open = "true";
@@ -115,9 +117,12 @@
       clockButton?.addEventListener("click", toggle);
       window.addEventListener("resize", measureTaskbar);
       window.addEventListener("orientationchange", measureTaskbar);
+      if (taskbar && "ResizeObserver" in window) {
+        new ResizeObserver(measureTaskbar).observe(taskbar);
+      }
     }
 
-    return { mount, close };
+    return { mount, close, refresh: measureTaskbar };
   }
 
   window.NNOS = window.NNOS || {};

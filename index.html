@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="Assets/OS_Icon.png" />
     <link rel="stylesheet" href="css/main.css?v=36" />
     <link rel="stylesheet" href="css/intro.css?v=36" />
-    <link rel="stylesheet" href="css/desktop.css?v=60" />
+    <link rel="stylesheet" href="css/desktop.css?v=68" />
   </head>
   <body>
     <main class="app-shell" id="app" data-screen="intro">
@@ -93,6 +93,8 @@
               id="music-button"
               type="button"
               aria-label="Music"
+              aria-expanded="false"
+              aria-controls="music-panel"
             >
               <img src="Assets/Music.png" alt="" aria-hidden="true" draggable="false" />
             </button>
@@ -125,6 +127,69 @@
           </p>
           <p class="clock-panel-date" id="clock-panel-date">—</p>
         </aside>
+
+        <aside
+          class="music-panel"
+          id="music-panel"
+          data-open="false"
+          aria-label="Music player"
+          aria-hidden="true"
+        >
+          <div class="music-panel-track">
+            <span class="music-panel-art" aria-hidden="true">
+              <img src="Assets/Musics/sea-swallow-me.webp" alt="" draggable="false" />
+            </span>
+            <div class="music-panel-meta">
+              <p class="music-panel-title" id="music-title">Sea, Swallow Me</p>
+              <p class="music-panel-artist" id="music-artist">Cocteau Twins</p>
+            </div>
+          </div>
+
+          <div class="music-panel-controls">
+            <button class="music-control" id="music-prev" type="button" aria-label="Previous track">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" />
+              </svg>
+            </button>
+            <button
+              class="music-control music-control-toggle"
+              id="music-toggle"
+              type="button"
+              aria-label="Play"
+            >
+              <svg class="music-icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <svg class="music-icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
+              </svg>
+            </button>
+            <button class="music-control" id="music-next" type="button" aria-label="Next track">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="music-volume">
+            <svg class="music-volume-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4z" />
+              <path d="M16 9a4 4 0 0 1 0 6" />
+            </svg>
+            <input
+              class="music-volume-input"
+              id="music-volume"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="15"
+              aria-label="Volume"
+            />
+          </div>
+
+          <audio id="music-audio" preload="auto"></audio>
+        </aside>
       </section>
 
       <p class="sr-only" id="intro-announcement" aria-live="polite">Starting intro.</p>
@@ -135,9 +200,10 @@
     <script src="js/intro/animation.js?v=36"></script>
     <script src="js/intro/intro.js?v=36"></script>
     <script src="js/navigation.js?v=36"></script>
-    <script src="js/taskbar.js?v=43"></script>
+    <script src="js/taskbar.js?v=62"></script>
     <script src="js/desktop.js?v=45"></script>
     <script src="js/window.js?v=49"></script>
-    <script src="js/main.js?v=45"></script>
+    <script src="js/music-player.js?v=67"></script>
+    <script src="js/main.js?v=62"></script>
   </body>
 </html>

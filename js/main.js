@@ -6,6 +6,7 @@
   const { createTaskbar } = window.NNOS;
   const { createDesktop } = window.NNOS;
   const { createBioWindow } = window.NNOS;
+  const { createMusicPanel } = window.NNOS;
 
   const INTRO_SESSION_KEY = "personal-os:intro-complete:v31";
 
@@ -16,7 +17,16 @@
   const announcement = document.querySelector("#intro-announcement");
 
   const navigation = createNavigation({ app, introScreen, desktopScreen });
-  const taskbar = createTaskbar(desktopScreen);
+  let musicPanel = null;
+  const taskbar = createTaskbar(desktopScreen, {
+    onOpen: () => musicPanel?.close(),
+  });
+  musicPanel = createMusicPanel(desktopScreen, {
+    onOpen: () => {
+      taskbar.close();
+      taskbar.refresh();
+    },
+  });
   const bioWindow = createBioWindow(desktopScreen);
   const desktop = createDesktop(desktopScreen, {
     onOpen: (icon) => {
@@ -44,7 +54,9 @@
     taskbar.mount();
     desktop.mount();
     bioWindow.mount();
+    musicPanel.mount();
     navigation.showDesktop({ animate });
+    taskbar.refresh();
   }
 
   function finishIntro() {
